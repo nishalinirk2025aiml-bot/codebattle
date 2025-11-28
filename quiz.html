@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz App</title>
+</head>
+<body>
+
+<h2 id="question"></h2>
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next</button>
+
+<h3 id="result"></h3>
+
+<script>
+// Quiz Questions
+const quiz = [
+    {
+        question: "1. What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"],
+        answer: "Hyper Text Markup Language"
+    },
+    {
+        question: "2. Which language is used for web scripting?",
+        options: ["CSS", "JavaScript", "C++"],
+        answer: "JavaScript"
+    },
+    
+];
+
+let index = 0;
+let score = 0;
+
+// Load question
+function loadQuestion() {
+    document.getElementById("result").innerHTML = "";
+
+    let q = quiz[index];
+    document.getElementById("question").innerHTML = q.question;
+
+    let optionsHTML = "";
+    q.options.forEach(opt => {
+        optionsHTML += `
+            <label>
+                <input type="radio" name="option" value="${opt}"> ${opt}
+            </label><br><br>
+        `;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+// Next button handler
+function nextQuestion() {
+    let selected = document.querySelector('input[name="option"]:checked');
+
+    if (!selected) {
+        alert("Please select an answer!");
+        return;
+    }
+
+    if (selected.value === quiz[index].answer) {
+        score++;
+    }
+
+    index++;
+
+    if (index < quiz.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+// Show final result
+function showResult() {
+    document.body.innerHTML = `
+        <h2>Quiz Completed!</h2>
+        <h3>Your Score: ${score}/${quiz.length}</h3>
+        
+    `;
+}
+
+// Load first question
+loadQuestion();
+</script>
+
+</body>
+</html>
